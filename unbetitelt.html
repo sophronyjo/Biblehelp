@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jakobus 5:13</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+        }
+        .btn-swiss {
+            border: 2px solid #000;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+        }
+        .btn-swiss:hover {
+            background-color: #000;
+            color: #fff;
+        }
+        #result-text {
+            font-size: 8rem;
+            line-height: 0.9;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+        @media (max-width: 640px) {
+            #result-text { font-size: 4rem; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-8 md:p-16">
+
+    <header>
+        <h1 class="text-xs uppercase tracking-widest font-bold border-b border-black pb-2 inline-block">Status-Check</h1>
+    </header>
+
+    <main class="flex-grow flex flex-col justify-center items-start space-y-12">
+        <div class="space-y-4">
+            <h2 class="text-3xl md:text-5xl font-bold tracking-tighter">Wie ist deine Lage?</h2>
+            <div class="flex flex-wrap gap-4">
+                <button onclick="show('Bete!')" class="btn-swiss px-8 py-4 text-xl">Schweres</button>
+                <button onclick="show('Singe!')" class="btn-swiss px-8 py-4 text-xl">Ermutigung</button>
+            </div>
+        </div>
+
+        <div id="display-area" class="h-40 flex items-center">
+            <div id="result-text" class="opacity-0 transition-opacity duration-500"></div>
+        </div>
+    </main>
+
+    <footer class="max-w-md border-t border-black pt-6">
+        <p class="text-sm leading-relaxed italic">
+            „Macht jemand von euch Schweres durch? Dann bete er! Erlebt jemand eine Zeit der Ermutigung? Dann singe er Loblieder!“
+        </p>
+        <p class="text-xs font-bold mt-2">— JAKOBUS 5:13</p>
+    </footer>
+
+    <script>
+        function show(msg) {
+            const el = document.getElementById('result-text');
+            el.style.opacity = '0';
+            setTimeout(() => {
+                el.innerText = msg;
+                el.style.opacity = '1';
+            }, 200);
+        }
+    </script>
+</body>
+</html>
